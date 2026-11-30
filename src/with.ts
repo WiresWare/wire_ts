@@ -55,7 +55,7 @@ export class WireWithWireData<T = any> implements IWireWithWireData<T> {
       if (this.has(dataKey)) {
         resolve(this.getData(dataKey).value as T);
       } else {
-        rejects(`Error: missing data on key - ${dataKey}`);
+        rejects(new Error(`Error: missing data on key - ${dataKey}`));
       }
     });
   }
