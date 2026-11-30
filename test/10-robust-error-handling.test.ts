@@ -3,6 +3,12 @@ import Wire from '../src/wire';
 import { WireDataListenersExecutionMode } from '../src/types';
 import { IWireMiddleware } from '../src/interfaces';
 
+const TEST_ERROR_MESSAGE = 'Test Error';
+const FIRST_ERROR_MESSAGE = 'first error';
+const SECOND_ERROR_MESSAGE = 'second error';
+const SEQUENTIAL_ERROR_KEY = 'sequential_error_middleware_test';
+const PARALLEL_ERROR_KEY = 'parallel_error_middleware_test';
+
 describe('10. Robust Error Handling', () => {
   beforeEach(async () => {
     // Purge Wire to ensure a clean state for each test, including middleware.
@@ -13,7 +19,7 @@ describe('10. Robust Error Handling', () => {
     const wd = Wire.data('sequential_error_test');
 
     const secondListenerPromise = new Promise<boolean>(resolve => {
-      wd.subscribe(() => Promise.reject(new Error('Test Error')));
+      wd.subscribe(() => Promise.reject(new Error(TEST_ERROR_MESSAGE)));
 
       wd.subscribe(() => {
         resolve(true); // Signal that the second listener was executed
@@ -27,7 +33,7 @@ describe('10. Robust Error Handling', () => {
   });
 
   test('10.2 Error should be reported to middleware in SEQUENTIAL mode', async () => {
-    const error = new Error('Test Error');
+    const error = new Error(TEST_ERROR_MESSAGE);
 
     const errorReportedPromise = new Promise<void>(resolve => {
       const testMiddleware: IWireMiddleware = {
@@ -37,7 +43,7 @@ describe('10. Robust Error Handling', () => {
         onSend: vi.fn(),
         onDataError: (err, key, value) => {
           expect(err).toEqual(error);
-          expect(key).toEqual('sequential_error_middleware_test');
+          expect(key).toEqual(SEQUENTIAL_ERROR_KEY);
           expect(value).toEqual('test');
           resolve(); // Signal that the error was reported
         },
@@ -45,7 +51,7 @@ describe('10. Robust Error Handling', () => {
       Wire.middleware(testMiddleware);
     });
 
-    const wd = Wire.data('sequential_error_middleware_test');
+    const wd = Wire.data(SEQUENTIAL_ERROR_KEY);
     wd.subscribe(() => Promise.reject(error));
 
     wd.value = 'test';
@@ -66,20 +72,20 @@ describe('10. Robust Error Handling', () => {
       },
     });
 
-    const wd = Wire.data('parallel_error_middleware_test');
+    const wd = Wire.data(PARALLEL_ERROR_KEY);
     wd.listenersExecutionMode = WireDataListenersExecutionMode.PARALLEL;
-    wd.subscribe(() => Promise.reject(new Error('first error')));
-    wd.subscribe(() => Promise.reject(new Error('second error')));
+    wd.subscribe(() => Promise.reject(new Error(FIRST_ERROR_MESSAGE)));
+    wd.subscribe(() => Promise.reject(new Error(SECOND_ERROR_MESSAGE)));
     wd.subscribe(() => Promise.resolve());
 
     wd.value = 'test';
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    expect(errors.map((error) => error.message)).toEqual(['first error', 'second error']);
+    expect(errors.map((error) => error.message)).toEqual([FIRST_ERROR_MESSAGE, SECOND_ERROR_MESSAGE]);
   });
 
   test('10.4 Error should be reported to middleware in PARALLEL mode', async () => {
-    const error = new Error('Test Error');
+    const error = new Error(TEST_ERROR_MESSAGE);
 
     const errorReportedPromise = new Promise<void>(resolve => {
       const testMiddleware: IWireMiddleware = {
@@ -89,7 +95,7 @@ describe('10. Robust Error Handling', () => {
         onSend: vi.fn(),
         onDataError: (err, key, value) => {
           expect(err).toEqual(error);
-          expect(key).toEqual('parallel_error_middleware_test');
+          expect(key).toEqual(PARALLEL_ERROR_KEY);
           expect(value).toEqual('test');
           resolve(); // Signal that the error was reported
         },
@@ -97,7 +103,7 @@ describe('10. Robust Error Handling', () => {
       Wire.middleware(testMiddleware);
     });
 
-    const wd = Wire.data('parallel_error_middleware_test');
+    const wd = Wire.data(PARALLEL_ERROR_KEY);
     wd.listenersExecutionMode = WireDataListenersExecutionMode.PARALLEL;
     wd.subscribe(() => {
       return Promise.reject(error);
