@@ -127,7 +127,7 @@ export default class Wire implements IWire {
     return wire;
   }
   /// Register many signals at once
-  static many(scope: object, signalToHandlerMapOrObject: Map<string, WireListener> | Record<string, WireListener>): void {
+  static addMany(scope: object, signalToHandlerMapOrObject: Map<string, WireListener> | Record<string, WireListener>): void {
     const signalsMap = signalToHandlerMapOrObject instanceof Map
       ? signalToHandlerMapOrObject
       : new Map(Object.entries(signalToHandlerMapOrObject));
@@ -230,7 +230,7 @@ export default class Wire implements IWire {
       if (instances) (result = [...result, ...instances]);
     }
     if (wireId) {
-      const instance = this._COMMUNICATION_LAYER.getByWID(wireId);
+      const instance = this._COMMUNICATION_LAYER.getByWireId(wireId);
       if (instance) result.push(instance);
     }
     return result;

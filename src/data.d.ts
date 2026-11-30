@@ -49,6 +49,7 @@ export declare class WireSendResults implements IWireSendResults {
     get hasError(): boolean;
     get list(): any[];
     get errors(): WireSendError[];
+    get errorsString(): string;
     get signalHasNoSubscribers(): boolean;
 }
 export declare class WireDatabaseService implements IWireDatabaseService {

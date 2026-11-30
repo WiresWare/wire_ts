@@ -104,7 +104,7 @@ describe('1. Subscriptions', async () => {
         return 1;
       },
     };
-    Wire.many(scope, signalsToWireListeners);
+    Wire.addMany(scope, signalsToWireListeners);
 
     print('> 1.6.1 -> Check if added signals exist:', Wire.get({ signal: SIGNAL_G1 }));
     expect(Wire.get({ signal: SIGNAL_G1 })).toHaveLength(3);

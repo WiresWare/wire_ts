@@ -131,7 +131,7 @@ export class WireCommunicateLayer {
     });
     return result;
   }
-  getByWID(wireId: number): IWire | undefined {
+  getByWireId(wireId: number): IWire | undefined {
     return this._wireById.get(wireId);
   }
   ///

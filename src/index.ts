@@ -5,7 +5,10 @@ import type {
   WireDataGetter,
   WireDataOnRemove,
   WireDataOnReset,
+  WireDataOnError,
+  WireDataValue,
 } from './types';
+import { WireDataListenersExecutionMode } from './types';
 import {
   IWireCommand,
   IWireDataLockToken,
@@ -16,6 +19,7 @@ import {
   IWireWithDatabase,
   IWireMiddleware,
   IWireDatabaseService,
+  IWireWithWhenReady,
   IWire,
 } from './interfaces';
 
@@ -54,8 +58,12 @@ export type {
   WireDataGetter,
   WireDataOnReset,
   WireDataOnRemove,
+  WireDataOnError,
+  WireDataValue,
+  IWireWithWhenReady,
 };
 export {
+  WireDataListenersExecutionMode,
   Wire,
   WireData,
   WireCommand,

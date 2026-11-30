@@ -24,6 +24,7 @@ export interface IWireData<T> {
   get isLocked(): boolean;
   get isGetter(): boolean;
   get key(): string;
+  get numberOfListeners(): number;
   get value(): WireDataValue<T>;
   set value(input: WireDataValue<T>);
   set getter(value: WireDataGetter<T>);
@@ -98,5 +99,6 @@ export interface IWireSendResults {
   get list(): Array<any>;
   get hasError(): boolean;
   get errors(): Array<IWireSendError>;
+  get errorsString(): string;
   get signalHasNoSubscribers(): boolean;
 }
