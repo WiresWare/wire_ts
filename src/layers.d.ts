@@ -13,7 +13,7 @@ export declare class WireCommunicateLayer {
     getBySignal(signal: string): (IWire | undefined)[];
     getByScope(scope: object): Array<IWire> | undefined;
     getByListener(listener: WireListener): Array<IWire> | undefined;
-    getByWID(wireId: number): IWire | undefined;
+    getByWireId(wireId: number): IWire | undefined;
     _removeWire(wire: IWire, clearWire?: boolean): Promise<boolean>;
 }
 export declare class WireMiddlewaresLayer {

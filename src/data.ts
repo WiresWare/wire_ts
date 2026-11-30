@@ -227,6 +227,9 @@ export class WireSendResults implements IWireSendResults {
   get errors(): WireSendError[] {
     return this._list.filter((item) => item instanceof WireSendError);
   }
+  get errorsString(): string {
+    return this.errors.map((error) => `${error.message} (${error.error})`).join('\n');
+  }
   get signalHasNoSubscribers(): boolean {
     return this._noSubscribers;
   }
