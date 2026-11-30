@@ -14,7 +14,7 @@ export declare class WireCommunicateLayer {
     getByScope(scope: object): Array<IWire> | undefined;
     getByListener(listener: WireListener): Array<IWire> | undefined;
     getByWID(wireId: number): IWire | undefined;
-    _removeWire(wire: IWire): Promise<boolean>;
+    _removeWire(wire: IWire, clearWire?: boolean): Promise<boolean>;
 }
 export declare class WireMiddlewaresLayer {
     private readonly _MIDDLEWARE_LIST;
@@ -24,7 +24,7 @@ export declare class WireMiddlewaresLayer {
     onData(key: string, prevValue: any, nextValue: any): void;
     onReset(key: string, prevValue: any): void;
     onRemove(signal: string, scope?: object, listener?: WireListener | null): void;
-    onSend(signal: string, payload: any): void;
+    onSend(signal: string, payload: any, scope?: object | null): void;
     onAdd(wire: IWire): void;
     onDataError(error: Error, key: string, value: any): void;
     _process(p: (mw: IWireMiddleware) => void): void;
