@@ -149,7 +149,7 @@ export default class Wire implements IWire {
   ///
   /// Returns WireSendResults which contains data from all listeners that react on the signal
   static async send(signal: string, payload?: any | null, scope?: object | null): Promise<IWireSendResults> {
-    await this._MIDDLEWARE_LAYER.onSend(signal, payload);
+    await this._MIDDLEWARE_LAYER.onSend(signal, payload, scope);
     return this._COMMUNICATION_LAYER.send(signal, payload, scope);
   }
   /// Remove all entities from Communication Layer and Data Container Layer
@@ -171,9 +171,9 @@ export default class Wire implements IWire {
     scope?: object | null;
     listener?: WireListener | null;
   }): Promise<boolean> {
-    if (signal) return this._removeAllBySignal(signal, undefined, listener);
-    if (scope) return (await this._removeAllByScope(scope, listener)).length > 0;
-    if (listener) return (await this._removeAllByListener(listener)).length > 0;
+    if (signal) return this._removeAllBySignal(signal, scope ?? undefined, listener);
+    if (scope) return (await this._removeAllByScope(scope, listener)).some((removed) => removed);
+    if (listener) return (await this._removeAllByListener(listener)).some((removed) => removed);
     return false;
   }
   static async _removeAllBySignal(signal: string, scope?: object, listener?: WireListener | null): Promise<boolean> {

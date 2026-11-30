@@ -69,6 +69,7 @@ export interface IWireMiddleware {
   onRemove(signal: string, scope?: object | null, listener?: WireListener | null): void;
   onData(key: string, prevValue?: any | null, nextValue?: any | null): void;
   onDataError(error: Error, key: string, value: any): void;
+  onReset?(key: string, prevValue?: any | null): void;
 }
 
 export interface IWireWithWhenReady {
