@@ -138,7 +138,14 @@ get isGetter(): boolean
 get isSet(): boolean
 
 get numberOfListeners(): number
+get listenersExecutionMode(): WireDataListenersExecutionMode
+set listenersExecutionMode(mode: WireDataListenersExecutionMode): void
 ```
+
+`listenersExecutionMode` defaults to `SEQUENTIAL` and can be set on an individual
+instance. `SEQUENTIAL` awaits each listener and reports errors to
+`WireMiddleware.onDataError` without stopping the loop; `PARALLEL` runs all
+listeners and reports each error separately.
 
 ### WireDataListener<T>:
 Definition of WireData listener in `WireData.subscribe(WireDataListener)`

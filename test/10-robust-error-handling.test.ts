@@ -54,7 +54,31 @@ describe('10. Robust Error Handling', () => {
     await errorReportedPromise;
   });
 
-  test('10.3 Error should be reported to middleware in PARALLEL mode', async () => {
+  test('10.3 Each rejection is reported in PARALLEL mode', async () => {
+    const errors: Error[] = [];
+    Wire.middleware({
+      onAdd: vi.fn(),
+      onData: vi.fn(),
+      onRemove: vi.fn(),
+      onSend: vi.fn(),
+      onDataError: (error) => {
+        errors.push(error);
+      },
+    });
+
+    const wd = Wire.data('parallel_error_middleware_test');
+    wd.listenersExecutionMode = WireDataListenersExecutionMode.PARALLEL;
+    wd.subscribe(() => Promise.reject(new Error('first error')));
+    wd.subscribe(() => Promise.reject(new Error('second error')));
+    wd.subscribe(() => Promise.resolve());
+
+    wd.value = 'test';
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(errors.map((error) => error.message)).toEqual(['first error', 'second error']);
+  });
+
+  test('10.4 Error should be reported to middleware in PARALLEL mode', async () => {
     const error = new Error('Test Error');
 
     const errorReportedPromise = new Promise<void>(resolve => {
