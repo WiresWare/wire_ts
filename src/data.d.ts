@@ -52,10 +52,10 @@ export declare class WireSendResults implements IWireSendResults {
     get errorsString(): string;
     get signalHasNoSubscribers(): boolean;
 }
-export declare class WireDatabaseService implements IWireDatabaseService {
-    init(key?: string | undefined): Promise<any>;
-    exist(key: string): Promise<boolean>;
-    retrieve(key: string): Promise<any>;
-    save(key: string, data: any): Promise<any>;
-    delete(key: string): Promise<any>;
+export declare abstract class WireDatabaseService implements IWireDatabaseService {
+    abstract init(key?: string): Promise<boolean>;
+    abstract exist(key: string): Promise<boolean>;
+    abstract retrieve(key: string): Promise<any>;
+    abstract save(key: string, data: any): Promise<void>;
+    abstract delete(key: string): Promise<void>;
 }

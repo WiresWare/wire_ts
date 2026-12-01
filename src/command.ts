@@ -14,9 +14,7 @@ export class WireCommandWithRequiredData<T = any> extends WireWithWireData<T> im
   private readonly _whenRequiredDataReady: Promise<Map<string, T>>;
   constructor(requiredDataKeys: string[] = []) {
     super();
-    this._whenRequiredDataReady = new Promise((resolve) => {
-      this.getMany(requiredDataKeys).then(resolve);
-    });
+    this._whenRequiredDataReady = this.getMany(requiredDataKeys);
   }
   async execute(): Promise<any | null> {
     return null;

@@ -235,20 +235,10 @@ export class WireSendResults implements IWireSendResults {
   }
 }
 
-export class WireDatabaseService implements IWireDatabaseService {
-  async init(key?: string | undefined): Promise<any> {
-    return key;
-  }
-  async exist(key: string): Promise<boolean> {
-    return !key;
-  }
-  async retrieve(key: string): Promise<any> {
-    return key;
-  }
-  async save(key: string, data: any): Promise<any> {
-    return { key, data };
-  }
-  async delete(key: string): Promise<any> {
-    return key;
-  }
+export abstract class WireDatabaseService implements IWireDatabaseService {
+  abstract init(key?: string): Promise<boolean>;
+  abstract exist(key: string): Promise<boolean>;
+  abstract retrieve(key: string): Promise<any>;
+  abstract save(key: string, data: any): Promise<void>;
+  abstract delete(key: string): Promise<void>;
 }
