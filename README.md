@@ -18,6 +18,7 @@ The examples below follow the numbered steps shown in the diagram above. A compo
 - [Diagram steps and terminology](#diagram-steps-and-terminology)
 - [Installation](#installation)
 - [Usage](#usage)
+- [UML / design](#uml--design)
 - [Wire API](#wire-api)
 - [Utilities](#utilities)
 - [API behavior and caveats](#api-behavior-and-caveats)
@@ -106,6 +107,10 @@ class CounterButton {
 #### Steps: 4, 5 — a middleware observing the system:
 
 Implement `IWireMiddleware` and register it with `Wire.middleware(...)` to observe `onAdd`, `onSend`, `onRemove`, `onData`, `onDataError`, and the optional `onReset` hook. The send scope is forwarded to `onSend`. See `examples/counter/src/middleware/CounterMiddleware.ts` for a middleware that persists values.
+
+## UML / design
+
+The class diagram source is [`uml/configuration.puml`](uml/configuration.puml) and the generated image is [`uml/configuration.png`](uml/configuration.png). The Dart implementation keeps its own diagram in [wire_dart/uml](https://github.com/WiresWare/wire_dart/tree/master/uml). Both libraries follow the shared behavior contract in [PARITY.md](PARITY.md).
 
 ## Wire API
 
