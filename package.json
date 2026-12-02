@@ -1,13 +1,14 @@
 {
   "name": "wire-ts",
-  "version": "1.3.7",
+  "version": "1.4.0",
   "type": "module",
   "author": {
     "email": "vladimir.minkin@gmail.com",
     "name": "Vladimir Minkin"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "repository": {
     "url": "https://github.com/WiresWare/wire_ts"
