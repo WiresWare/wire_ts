@@ -1,0 +1,308 @@
+@startuml
+set namespaceSeparator ::
+skinparam classAttributeIconSize 0
+skinparam classFontSize 13
+skinparam packageFontSize 14
+
+package "wire-ts::types" {
+  enum "WireDataListenersExecutionMode" {
+    SEQUENTIAL
+    PARALLEL
+  }
+
+  class "WireDataValue<T>" <<type>> {
+  }
+
+  class "WireValueFunction<T>" <<type>> {
+  }
+
+  class "WireDataListener<T>" <<type>> {
+  }
+}
+
+package "wire-ts::interfaces" {
+  interface "IWire" {
+    +String signal
+    +int id
+    +Object scope
+    +int replies
+    +bool withReplies
+    +bool listenerEqual()
+    +Promise<dynamic> transfer()
+    +void clear()
+  }
+
+  interface "IWireData<T>" {
+    +bool isSet
+    +bool isLocked
+    +bool isGetter
+    +String key
+    +WireDataValue<T> value
+    +int numberOfListeners
+    +WireDataListenersExecutionMode listenersExecutionMode
+    +bool lock()
+    +bool unlock()
+    +Promise<void> refresh()
+    +Promise<void> reset()
+    +Promise<void> remove()
+    +IWireData<T> subscribe()
+    +Promise<IWireData<T>> unsubscribe()
+    +bool hasListener()
+  }
+
+  interface "IWireMiddleware" {
+    +void onAdd()
+    +void onSend()
+    +void onRemove()
+    +void onData()
+    +void onDataError()
+    +void onReset()
+  }
+
+  interface "IWireSendResults" {
+    +Array<any> list
+    +bool hasError
+    +Array<IWireSendError> errors
+    +String errorsString
+    +bool signalHasNoSubscribers
+  }
+
+  interface "IWireCommand" {
+    +Promise<any> execute()
+  }
+
+  interface "IWireDatabaseService" {
+    +Promise<bool> init()
+    +Promise<bool> exist()
+    +Promise<any> retrieve()
+    +Promise<void> save()
+    +Promise<void> delete()
+  }
+
+  interface "IWireWithWireData<T>" {
+    +IWireData<T> getData()
+    +bool has()
+    +bool hasNot()
+    +Promise<T> get()
+    +Promise<Map<string, T>> getMany()
+    +Promise<void> update()
+    +Promise<void> reset()
+    +Promise<void> remove()
+  }
+
+  interface "IWireWithDatabase" {
+    +Promise<bool> exist()
+    +Promise<any> retrieve()
+    +Promise<void> persist()
+    +Promise<void> delete()
+  }
+
+  interface "IWireWithWhenReady" {
+    +Promise<boolean> whenReady
+  }
+}
+
+package "wire-ts::wire.ts" {
+  class "Wire" {
+    {static} -int _INDEX
+    {static} -WireCommunicateLayer _COMMUNICATION_LAYER
+    {static} -WireDataContainerLayer _DATA_CONTAINER_LAYER
+    {static} -WireMiddlewaresLayer _MIDDLEWARE_LAYER
+    -String _signal
+    -WireListener _listener
+    -int _id
+    -Object _scope
+    -int _replies
+    +bool withReplies
+    +String signal
+    +int id
+    +Object scope
+    +int replies
+    +bool listenerEqual()
+    +Promise<dynamic> transfer()
+    +void clear()
+    {static} +void attach()
+    {static} +Promise<bool> detach()
+    {static} +IWire add()
+    {static} +void addMany()
+    {static} +bool has()
+    {static} +Promise<IWireSendResults> send()
+    {static} +Promise<void> purge()
+    {static} +Promise<bool> remove()
+    {static} +void middleware()
+    {static} +Array<IWire> get()
+    {static} +IWireData<T> data()
+    {static} +any put()
+    {static} +any find()
+  }
+}
+
+package "wire-ts::layers.ts" {
+  class "WireCommunicateLayer" {
+    -Map<number, IWire> _wireById
+    -Map<string, Array<number>> _wireIdsBySignal
+    +IWire add()
+    +bool hasSignal()
+    +bool hasWire()
+    +Promise<IWireSendResults> send()
+    +Promise<bool> remove()
+    +Promise<void> clear()
+    +Array<IWire> getBySignal()
+    +Array<IWire> getByScope()
+    +Array<IWire> getByListener()
+    +IWire getByWireId()
+    -Promise<bool> _removeWire()
+  }
+
+  class "WireMiddlewaresLayer" {
+    -Array<IWireMiddleware> _MIDDLEWARE_LIST
+    +bool has()
+    +void add()
+    +void clear()
+    +void onAdd()
+    +void onSend()
+    +void onRemove()
+    +void onData()
+    +void onDataError()
+    +void onReset()
+    -void _process()
+  }
+
+  class "WireDataContainerLayer" {
+    -Map<string, IWireData> _dataMap
+    +bool has()
+    +IWireData get()
+    +IWireData create()
+    +bool remove()
+    +Promise<void> clear()
+  }
+}
+
+package "wire-ts::data.ts" {
+  class "WireDataLockToken" {
+    +bool equal()
+  }
+
+  class "WireData<T>" {
+    -String _key
+    -WireDataValue<T> _value
+    -WireDataOnRemove _onRemove
+    -WireDataOnReset _onReset
+    -WireDataOnError _onError
+    -WireDataGetter<T> _getter
+    -WireDataLockToken _lockToken
+    -WireDataListenersExecutionMode _listenersExecutionMode
+    -Array<WireDataListener<T>> _listeners
+    -Array<Promise<void>> _refreshQueue
+    +bool isSet
+    +bool isLocked
+    +bool isGetter
+    +String key
+    +WireDataValue<T> value
+    +int numberOfListeners
+    +WireDataListenersExecutionMode listenersExecutionMode
+    +bool lock()
+    +bool unlock()
+    +Promise<void> refresh()
+    +Promise<void> reset()
+    +Promise<void> remove()
+    +IWireData<T> subscribe()
+    +Promise<IWireData<T>> unsubscribe()
+    +bool hasListener()
+    -void _guardian()
+  }
+
+  class "WireSendResults" {
+    -Array<any> _list
+    -bool _noSubscribers
+    +bool hasError
+    +Array<IWireSendError> errors
+    +String errorsString
+    +Array<any> list
+    +bool signalHasNoSubscribers
+  }
+
+  class "WireSendError" {
+    -Error _error
+    -String _message
+    +String message
+    +Error error
+  }
+
+  abstract class "WireDatabaseService" {
+    +Promise<bool> init()
+    +Promise<bool> exist()
+    +Promise<any> retrieve()
+    +Promise<void> save()
+    +Promise<void> delete()
+  }
+}
+
+package "wire-ts::with.ts" {
+  class "WireWithWhenReady" {
+    +Promise<any> whenReady
+  }
+
+  class "WireWithDatabase" {
+    -IWireDatabaseService _databaseService
+    +IWireDatabaseService databaseService
+    +Promise<bool> exist()
+    +Promise<any> retrieve()
+    +Promise<void> persist()
+    +Promise<void> delete()
+  }
+
+  class "WireWithWireData<T>" {
+    +IWireData<T> getData()
+    +bool has()
+    +bool hasNot()
+    +Promise<T> get()
+    +Promise<Map<string, T>> getMany()
+    +Promise<void> update()
+    +Promise<void> reset()
+    +Promise<void> remove()
+  }
+}
+
+package "wire-ts::command.ts" {
+  class "WireCommand<T>" {
+    +Promise<T | null> execute()
+  }
+
+  class "WireCommandWithRequiredData<T>" {
+    -Promise<Map<string, T>> _whenRequiredDataReady
+    +Promise<Map<string, T>> whenReady
+    +Promise<any> execute()
+  }
+}
+
+note right of "Wire"
+  Behavior is shared with wire_dart; see PARITY.md
+end note
+
+"IWire" <|.. "Wire"
+"IWireData<T>" <|.. "WireData<T>"
+"IWireMiddleware" <|.. "WireMiddlewaresLayer"
+"IWireSendResults" <|.. "WireSendResults"
+"IWireDatabaseService" <|.. "WireDatabaseService"
+"IWireWithDatabase" <|.. "WireWithDatabase"
+"IWireWithWireData<T>" <|.. "WireWithWireData<T>"
+"IWireWithWhenReady" <|.. "WireCommandWithRequiredData<T>"
+"IWireCommand" <|.. "WireCommand<T>"
+"Wire" o-- "WireCommunicateLayer"
+"Wire" o-- "WireDataContainerLayer"
+"Wire" o-- "WireMiddlewaresLayer"
+"Wire" ..> "WireMiddleware"
+"Wire" ..> "WireSendResults"
+"WireCommunicateLayer" o-- "IWire"
+"WireDataContainerLayer" o-- "WireData<T>"
+"WireData<T>" ..> "WireDataLockToken"
+"WireData<T>" ..> "WireDataListenersExecutionMode"
+"WireData<T>" ..> "WireDataListener<T>"
+"WireSendResults" o-- "WireSendError"
+"WireCommand<T>" <|-- "WireCommandWithRequiredData<T>"
+"WireCommandWithRequiredData<T>" --|> "WireWithWireData<T>"
+"WireWithDatabase" --|> "WireWithWhenReady"
+"WireWithDatabase" ..> "IWireDatabaseService"
+"WireWithWireData<T>" ..> "WireData<T>"
+@enduml
