@@ -4,4 +4,36 @@
   "project_panel": {
     "hide_gitignore": true,
   },
+  "languages": {
+    "JavaScript": {
+      "prettier": {
+        "singleQuote": true,
+        "allowed": true,
+      },
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+      "format_on_save": "on",
+    },
+    "TypeScript": {
+      "prettier": {
+        "singleQuote": true,
+        "allowed": true,
+      },
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+      "format_on_save": "on",
+    },
+    "TSX": {
+      "prettier": {
+        "singleQuote": true,
+        "allowed": true,
+      },
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+      "format_on_save": "on",
+    },
+  },
 }
