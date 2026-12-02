@@ -7,7 +7,7 @@ class CounterMiddleware extends WireWithDatabase implements IWireMiddleware {
     console.log('dbService', dbService);
     super(dbService);
   }
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
+
   onAdd(_: any): void {}
 
   onData(key: string, prevValue?: any, nextValue?: any): void {
@@ -23,10 +23,10 @@ class CounterMiddleware extends WireWithDatabase implements IWireMiddleware {
     }
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
+
   onRemove(_: string, __?: object | null, ___?: any | null): void {}
 
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
+
   onSend(_: string, __?: any, ___?: object | null): void {}
 }
 

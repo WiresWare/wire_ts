@@ -10,7 +10,7 @@ class CounterView {
       component.innerHTML = `
         ${count}
         <sup style='font-size: 0.5em; color: lightgrey;'>
-          ${previous ?? "-"}
+          ${previous ?? '-'}
         </sup>
       `;
       previous = count;
