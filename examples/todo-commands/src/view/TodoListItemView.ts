@@ -1,5 +1,5 @@
 import { Wire } from 'wire-ts';
-import type { IWireData, WireDataListener } from 'wire-ts';
+import type { WireDataListener } from 'wire-ts';
 
 import DomElement from './base/DomElement';
 import ViewSignals from '@/constants/ViewSignals';
@@ -19,7 +19,7 @@ class TodoListItemView extends DomElement {
   private readonly inpToggle: HTMLInputElement;
   private readonly container: HTMLDivElement;
 
-  private readonly wireDataListener: WireDataListener;
+  private readonly wireDataListener: WireDataListener<TodoVO>;
 
   constructor(id: string) {
     super(document.createElement('li'));
@@ -57,13 +57,13 @@ class TodoListItemView extends DomElement {
     this.lblContent.ondblclick = () => this._OnEditBegin();
     this.inpEdit.onblur = () => this._OnEditCancel();
 
-    this.wireDataListener = async (todoVO) => this._OnWireDataValueChanged(todoVO);
+    this.wireDataListener = async (todoVO) => this._OnWireDataValueChanged(todoVO!);
 
-    const todoWD = Wire.data(id) as IWireData;
+    const todoWD = Wire.data<TodoVO>(id);
     todoWD.subscribe(this.wireDataListener);
 
     console.log(`> TodoListItemView(${id}) -> isSet = ${todoWD.isSet}`);
-    this._OnWireDataValueChanged(todoWD.value);
+    this._OnWireDataValueChanged(todoWD.value!);
   }
   updateDom({ completed, text }: TodoVO) {
     console.log(`> TodoListItemView(${this.dom.id}) -> updateDom`, { text, completed });
@@ -74,7 +74,7 @@ class TodoListItemView extends DomElement {
     this.inpEdit.selectionStart = text.length;
   }
   cleanup() {
-    const todoWD = Wire.data(this.dom.id);
+    const todoWD = Wire.data<TodoVO>(this.dom.id);
     const hasWireDataListener = todoWD.hasListener(this.wireDataListener);
     console.log(`> TodoListItemView(${this.dom.id}) -> cleanup`, { hasWireDataListener });
     todoWD.unsubscribe(this.wireDataListener);

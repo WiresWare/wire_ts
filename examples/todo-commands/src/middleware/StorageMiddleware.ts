@@ -23,29 +23,29 @@ class StorageMiddleware extends WireWithDatabase implements IWireMiddleware {
               const rawString = await this.retrieve(todoId);
               const todo = TodoVO.fromJSON(JSON.parse(rawString));
               if (!todo.completed) notCompletedCount += 1;
-              Wire.data(todoId, todo);
+              Wire.data<TodoVO>(todoId, todo);
               listOfTodoIds.push(todoId);
             }
           }
-          Wire.data(DataKeys.LIST_OF_IDS, listOfTodoIds);
-          Wire.data(DataKeys.NOT_COMPLETED_COUNT, notCompletedCount);
+          Wire.data<string[]>(DataKeys.LIST_OF_IDS, listOfTodoIds);
+          Wire.data<number>(DataKeys.NOT_COMPLETED_COUNT, notCompletedCount);
         })
         .then(async () => {
           const todoIdsListVisibleRaw = JSON.parse(await this.retrieve(DataKeys.LIST_OF_IDS_VISIBLE)) || [];
           console.log('> StorageMiddleware -> init: then', { todoIdsListVisibleRaw });
-          Wire.data(DataKeys.LIST_OF_IDS_VISIBLE, todoIdsListVisibleRaw);
+          Wire.data<string[]>(DataKeys.LIST_OF_IDS_VISIBLE, todoIdsListVisibleRaw);
         })
         .then(async () => {
           if (await this.exist(DataKeys.FILTER)) {
             const value = parseInt(await this.retrieve(DataKeys.FILTER));
-            Wire.data(DataKeys.FILTER, value);
-          } else Wire.data(DataKeys.FILTER, FilterValues.ALL);
+            Wire.data<number>(DataKeys.FILTER, value);
+          } else Wire.data<number>(DataKeys.FILTER, FilterValues.ALL);
         })
         .then(async () => {
           if (await this.exist(DataKeys.COMPLETE_ALL)) {
             const value = (await this.retrieve(DataKeys.COMPLETE_ALL)) === 'true';
-            Wire.data(DataKeys.COMPLETE_ALL, value);
-          } else Wire.data(DataKeys.COMPLETE_ALL, false);
+            Wire.data<boolean>(DataKeys.COMPLETE_ALL, value);
+          } else Wire.data<boolean>(DataKeys.COMPLETE_ALL, false);
         })
         .finally(() => resolve(this));
     });
@@ -67,6 +67,10 @@ class StorageMiddleware extends WireWithDatabase implements IWireMiddleware {
 
   onSend(): Promise<void> {
     return Promise.resolve(undefined);
+  }
+
+  async onDataError(error: Error, key: string, value: any): Promise<void> {
+    console.error('> StorageMiddleware -> onDataError:', { error, key, value });
   }
 }
 

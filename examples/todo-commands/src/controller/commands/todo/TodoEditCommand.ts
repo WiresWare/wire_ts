@@ -1,3 +1,4 @@
+import TodoVO from '@/model/data/vos/TodoVO';
 import { Wire, WireCommand } from 'wire-ts';
 import EditDTO from '@/model/data/dto/EditDTO';
 
@@ -15,10 +16,10 @@ class TodoEditCommand extends WireCommand<boolean> {
     const isEmpty = text?.length === 0 && note?.length === 0;
     console.log(`> TodoEditCommand -> execute: id = ${id}, isEmpty = ${isEmpty}`);
     if (!isEmpty) {
-      const todoVO = Wire.data(id).value;
+      const todoVO = Wire.data<TodoVO>(id).value!;
       todoVO.text = text;
       todoVO.note = note;
-      Wire.data(id, todoVO);
+      Wire.data<TodoVO>(id, todoVO);
     }
     return isEmpty;
   }

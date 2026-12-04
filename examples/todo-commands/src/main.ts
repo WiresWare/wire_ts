@@ -21,7 +21,7 @@ async function main() {
   Wire.put(new WebDatabaseService());
   Wire.middleware(await new StorageMiddleware().whenReady);
 
-  console.log('> init: ', Wire.data(DataKeys.LIST_OF_IDS).value);
+  console.log('> init: ', Wire.data<string[]>(DataKeys.LIST_OF_IDS).value!);
 
   new TodoController();
   new RouteController();

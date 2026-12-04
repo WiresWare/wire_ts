@@ -5,7 +5,7 @@ class CounterView {
   constructor(component: HTMLElement) {
     console.log('> CounterView -> constructor', { component });
     let previous: number;
-    const count = Wire.data(CounterDataKeys.COUNT);
+    const count = Wire.data<number>(CounterDataKeys.COUNT);
     const render = async (count: number) => {
       component.innerHTML = `
         ${count}
@@ -15,8 +15,8 @@ class CounterView {
       `;
       previous = count;
     };
-    count.subscribe(render);
-    render(count.value);
+    count.subscribe(async (value) => render(value ?? 0));
+    render(count.value ?? 0);
   }
 }
 
