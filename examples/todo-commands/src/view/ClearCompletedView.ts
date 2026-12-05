@@ -9,12 +9,12 @@ import FilterValues from '@/constants/FilterValues';
 class ClearCompletedView extends DomElement {
   constructor(dom: HTMLElement) {
     super(dom);
-    const listWD = Wire.data(DataKeys.LIST_OF_IDS);
-    const countWD = Wire.data(DataKeys.NOT_COMPLETED_COUNT);
-    const filterWD = Wire.data(DataKeys.FILTER);
+    const listWD = Wire.data<string[]>(DataKeys.LIST_OF_IDS);
+    const countWD = Wire.data<number>(DataKeys.NOT_COMPLETED_COUNT);
+    const filterWD = Wire.data<number>(DataKeys.FILTER);
 
     const update = async () =>
-      this.setVisibility(countWD.value < listWD.value?.length && filterWD.value !== FilterValues.ACTIVE);
+      this.setVisibility(countWD.value! < listWD.value!.length && filterWD.value! !== FilterValues.ACTIVE);
 
     filterWD.subscribe(update);
     countWD.subscribe(update);

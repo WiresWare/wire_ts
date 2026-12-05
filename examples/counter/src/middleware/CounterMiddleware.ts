@@ -28,6 +28,10 @@ class CounterMiddleware extends WireWithDatabase implements IWireMiddleware {
 
 
   onSend(_: string, __?: any, ___?: object | null): void {}
+
+  onDataError(error: Error, key: string, value: any): void {
+    console.error(`> CounterMiddleware -> onDataError - key: ${key} = ${value} (${error})`);
+  }
 }
 
 export default CounterMiddleware;

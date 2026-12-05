@@ -1,3 +1,4 @@
+import TodoVO from '@/model/data/vos/TodoVO';
 import { Wire, WireCommand } from 'wire-ts';
 import DataKeys from '@/constants/DataKeys';
 
@@ -9,22 +10,22 @@ class CompleteAllTodosCommand extends WireCommand<void> {
   }
 
   async execute() {
-    const listOfTodoIds = Wire.data(DataKeys.LIST_OF_IDS).value;
-    let notCompletedCount = Wire.data(DataKeys.NOT_COMPLETED_COUNT).value;
+    const listOfTodoIds = Wire.data<string[]>(DataKeys.LIST_OF_IDS).value!;
+    let notCompletedCount = Wire.data<number>(DataKeys.NOT_COMPLETED_COUNT).value!;
     console.log(
       `> CompleteAllTodosCommand -> execute: 
         isComplete = ${this._isComplete} - 
         notCompletedCount = ${notCompletedCount}`,
     );
     for (const todoId of listOfTodoIds) {
-      const todoVO = Wire.data(todoId).value;
+      const todoVO = Wire.data<TodoVO>(todoId).value!;
       if (todoVO.completed !== this._isComplete) {
         notCompletedCount += this._isComplete ? -1 : 1;
         todoVO.completed = this._isComplete;
-        Wire.data(todoId, todoVO);
+        Wire.data<TodoVO>(todoId, todoVO);
       }
     }
-    Wire.data(DataKeys.NOT_COMPLETED_COUNT, notCompletedCount);
+    Wire.data<number>(DataKeys.NOT_COMPLETED_COUNT, notCompletedCount);
   }
 }
 

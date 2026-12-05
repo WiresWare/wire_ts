@@ -28,7 +28,7 @@ class TodoController {
       },
       [ViewSignals.TOGGLE]: async (id: string) => {
         const isCompleted = await new TodoToggleCommand(id).execute();
-        const filter = Wire.data(DataKeys.FILTER).value;
+        const filter = Wire.data<number>(DataKeys.FILTER).value!;
         if (FilterValues.shouldApplyFilter(isCompleted, filter)) {
           return new FilterTodosCommand(filter).execute();
         }
@@ -43,10 +43,10 @@ class TodoController {
       [ViewSignals.FILTER]: (filter: number) => new FilterTodosCommand(filter).execute(),
     };
 
-    Wire.many(this, new Map(Object.entries(eventsToWireListener)));
+    Wire.addMany(this, new Map(Object.entries(eventsToWireListener)));
     console.log('> TodoController -> Prepare getters');
 
-    Wire.data(GetterKeys.COUNT_COMPLETED, null, new CountCompletedGetter().getter);
+    Wire.data<number>(GetterKeys.COUNT_COMPLETED, null, new CountCompletedGetter().getter);
     console.log('> TodoController -> initialized');
   }
 }

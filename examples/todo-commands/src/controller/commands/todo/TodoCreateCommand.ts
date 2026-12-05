@@ -23,12 +23,12 @@ class TodoCreateCommand extends WireCommand<boolean> {
       const newTodoId = `todo-${Date.now().toString()}`;
       const newTodoVO = new TodoVO(newTodoId, text, note, new Date(), completed);
 
-      const listOfTodoIds = Wire.data(DataKeys.LIST_OF_IDS).value;
+      const listOfTodoIds = Wire.data<string[]>(DataKeys.LIST_OF_IDS).value!;
 
-      const listOfVisibleTodoIds = Wire.data(DataKeys.LIST_OF_IDS_VISIBLE).value;
+      const listOfVisibleTodoIds = Wire.data<string[]>(DataKeys.LIST_OF_IDS_VISIBLE).value!;
 
-      const currentCount = Wire.data(DataKeys.NOT_COMPLETED_COUNT).value;
-      const currentFilter = Wire.data(DataKeys.FILTER).value;
+      const currentCount = Wire.data<number>(DataKeys.NOT_COMPLETED_COUNT).value!;
+      const currentFilter = Wire.data<number>(DataKeys.FILTER).value!;
 
       const notCompletedCount = currentCount + (completed ? 0 : 1);
 
@@ -42,16 +42,16 @@ class TodoCreateCommand extends WireCommand<boolean> {
       console.log(`> TodoInputCommand -> execute: listOfTodoIds.length = ${listOfTodoIds}`);
 
       // Add object to data layer by id
-      Wire.data(newTodoVO.id, newTodoVO);
+      Wire.data<TodoVO>(newTodoVO.id, newTodoVO);
       // Update TodoList in data layer
-      Wire.data(DataKeys.LIST_OF_IDS, listOfTodoIds);
+      Wire.data<string[]>(DataKeys.LIST_OF_IDS, listOfTodoIds);
       // Update TodoList in data layer
-      Wire.data(DataKeys.LIST_OF_IDS_VISIBLE, listOfVisibleTodoIds);
+      Wire.data<string[]>(DataKeys.LIST_OF_IDS_VISIBLE, listOfVisibleTodoIds);
       // Update counter
-      Wire.data(DataKeys.NOT_COMPLETED_COUNT, notCompletedCount);
+      Wire.data<number>(DataKeys.NOT_COMPLETED_COUNT, notCompletedCount);
       // Reset complete all if it was enabled
-      if (Wire.data(DataKeys.COMPLETE_ALL).value) {
-        Wire.data(DataKeys.COMPLETE_ALL, false);
+      if (Wire.data<boolean>(DataKeys.COMPLETE_ALL).value!) {
+        Wire.data<boolean>(DataKeys.COMPLETE_ALL, false);
       }
     } else {
       // Signalise about error or wrong input

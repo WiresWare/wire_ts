@@ -1,3 +1,4 @@
+import TodoVO from '@/model/data/vos/TodoVO';
 import { Wire, WireCommand } from 'wire-ts';
 import DataKeys from '@/constants/DataKeys';
 import FilterValues from '@/constants/FilterValues';
@@ -10,12 +11,12 @@ class FilterTodosCommand extends WireCommand<void> {
   }
 
   async execute() {
-    const listOfTodoIds = Wire.data(DataKeys.LIST_OF_IDS).value;
+    const listOfTodoIds = Wire.data<string[]>(DataKeys.LIST_OF_IDS).value!;
     console.log(`> ApplyFilterToTodosCommand -> filtered: ${this._filter}`);
     const listOfVisibleTodoIds = [];
     for (const todoId of listOfTodoIds) {
-      const todoWD = Wire.data(todoId);
-      const todoVO = todoWD.value;
+      const todoWD = Wire.data<TodoVO>(todoId);
+      const todoVO = todoWD.value!;
       let todoVisible = false;
       switch (this._filter) {
         case FilterValues.ALL:
@@ -30,8 +31,8 @@ class FilterTodosCommand extends WireCommand<void> {
       }
       if (todoVisible) listOfVisibleTodoIds.push(todoVO.id);
     }
-    Wire.data(DataKeys.LIST_OF_IDS_VISIBLE, listOfVisibleTodoIds);
-    Wire.data(DataKeys.FILTER, this._filter);
+    Wire.data<string[]>(DataKeys.LIST_OF_IDS_VISIBLE, listOfVisibleTodoIds);
+    Wire.data<number>(DataKeys.FILTER, this._filter);
   }
 }
 

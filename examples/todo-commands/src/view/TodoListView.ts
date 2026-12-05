@@ -9,10 +9,10 @@ class TodoListView extends DomElement {
 
   constructor(dom: HTMLElement) {
     super(dom);
-    const listOfVisibleTodoIdsWD = Wire.data(DataKeys.LIST_OF_IDS_VISIBLE);
-    this.listOfVisibleTodoIds = listOfVisibleTodoIdsWD.value;
+    const listOfVisibleTodoIdsWD = Wire.data<string[]>(DataKeys.LIST_OF_IDS_VISIBLE);
+    this.listOfVisibleTodoIds = listOfVisibleTodoIdsWD.value!;
     listOfVisibleTodoIdsWD.subscribe(async (list) => {
-      this.onListUpdated(list);
+      this.onListUpdated(list!);
     });
     console.log(`> TodoListView -> initialized with ${this.listOfVisibleTodoIds.length} items`);
     this.renderList();

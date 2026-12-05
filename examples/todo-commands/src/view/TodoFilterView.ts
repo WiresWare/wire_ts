@@ -9,8 +9,8 @@ const SELECTED_CLASS = 'selected';
 class TodoFilterView extends DomElement {
   constructor(dom: HTMLElement) {
     super(dom);
-    const filterWD = Wire.data(DataKeys.FILTER);
-    const update = async () => this.processFilter(filterWD.value);
+    const filterWD = Wire.data<number>(DataKeys.FILTER);
+    const update = async () => this.processFilter(filterWD.value!);
     filterWD.subscribe(update);
     update().then();
     console.log('> TodoFilterView -> initialized');

@@ -1,5 +1,4 @@
 import { Wire } from 'wire-ts';
-import type { IWireData } from 'wire-ts';
 
 import DataKeys from '@/constants/DataKeys';
 import ViewSignals from '@/constants/ViewSignals';
@@ -12,8 +11,8 @@ class CompleteAllView extends DomElement {
   }
   constructor(dom: HTMLElement) {
     super(dom);
-    const countWD = Wire.data(DataKeys.NOT_COMPLETED_COUNT) as IWireData;
-    const update = async () => this.setChecked(countWD.value === 0);
+    const countWD = Wire.data<number>(DataKeys.NOT_COMPLETED_COUNT);
+    const update = async () => this.setChecked(countWD.value! === 0);
     countWD.subscribe(update);
     this.dom.onchange = () => this._onCheckerChange();
     update().then();
