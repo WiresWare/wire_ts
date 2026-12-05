@@ -1,22 +1,23 @@
 import { Wire } from 'wire-ts';
+import type { WireDataValue } from 'wire-ts';
 import CounterDataKeys from '@/constants/CounterDataKeys';
 
 class CounterView {
   constructor(component: HTMLElement) {
     console.log('> CounterView -> constructor', { component });
-    let previous: number;
+    let previous: WireDataValue<number>;
     const count = Wire.data<number>(CounterDataKeys.COUNT);
-    const render = async (count: number) => {
+    const render = async (value: WireDataValue<number>) => {
       component.innerHTML = `
-        ${count}
+        ${value}
         <sup style='font-size: 0.5em; color: lightgrey;'>
           ${previous ?? '-'}
         </sup>
       `;
-      previous = count;
+      previous = value;
     };
-    count.subscribe(async (value) => render(value ?? 0));
-    render(count.value ?? 0);
+    count.subscribe(render);
+    render(count.value);
   }
 }
 
